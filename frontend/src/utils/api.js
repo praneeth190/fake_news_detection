@@ -1,7 +1,8 @@
 import axios from "axios";
 
-const api = axios.create({
-  baseURL: "https://fake-news-detector-api-jh62.onrender.com", // backend
+export default axios.create({
+  baseURL: process.env.REACT_APP_API_URL || (process.env.NODE_ENV === "production"
+    ? "https://fake-news-detector-api-jh62.onrender.com"
+    : "http://127.0.0.1:8000"),
+  timeout: 120000,
 });
-
-export default api;
